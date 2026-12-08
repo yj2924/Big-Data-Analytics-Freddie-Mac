@@ -1,0 +1,12 @@
+{
+  "rows": 16830,
+  "states": 51,
+  "start": "1999-01-01",
+  "end": "2026-06-01",
+  "missing": {
+    "macro_unemp": 0,
+    "macro_hpi_yoy": 0,
+    "macro_mortgage_rate": 0
+  },
+  "vintage_limitation": "Latest revised FRED observations with assumed release lags, not ALFRED point-in-time."
+}
