@@ -43,6 +43,7 @@ from pyspark import StorageLevel                                          # noqa
 from pyspark.sql import functions as F, Window                            # noqa: E402
 from sklearn.metrics import roc_auc_score, roc_curve                      # noqa: E402
 from common.spark_utils import get_spark                                  # noqa: E402
+from common.month_hist import spark_month_hist                            # noqa: E402
 
 CATS = ["occupancy", "purpose", "channel", "prop_type", "state", "first_time_buyer"]
 AGE_BUCKETS = [(0, 6), (7, 12), (13, 24), (25, 36), (37, 60), (61, 120), (121, 10_000)]
@@ -172,13 +173,19 @@ def main():
     # materialise the hazard design table once (loan-month rows + loan traits) so that training and scoring
     # stream from Parquet instead of re-running the big join (keeps driver memory small on a laptop)
     design_path = a.model.rstrip("/") + "/design_hazard"
-    keep = ["loan_id", "state"] + nums + CATS
+    keep = ["loan_id", "state", "ltv", "orig_rate", "first_pay_date"] + nums + CATS
     (pnl.join(lf.select(*dict.fromkeys(keep)), "loan_id")
         .write.mode("overwrite").parquet(design_path))
     pnl = spark.read.parquet(design_path)
     if a.extra_features:
         extra = spark.read.parquet(a.extra_features)
         pnl = pnl.join(extra, ["state", "period"], "left")
+        if "hpi_level" in extra.columns:
+            hpi_orig = extra.select("state", F.col("period").alias("orig_month"), F.col("hpi_level").alias("hpi_orig"))
+            pnl = (pnl.withColumn("orig_month", F.trunc(F.add_months("first_pay_date", -2), "month"))
+                      .join(hpi_orig, ["state", "orig_month"], "left")
+                      .withColumn("macro_mtm_ltv_c", F.least(F.greatest(
+                          (F.col("ltv") * F.col("hpi_orig") / F.col("hpi_level") - 75) / 10.0, F.lit(-7.5)), F.lit(10.0))))
     pnl = pnl.withColumn("label", F.col("event").cast("double"))
     test_start = F.to_date(F.lit(a.test_start))
 
@@ -193,7 +200,7 @@ def main():
     if a.extra_features:
         sets["M1"] = extra_cols(pnl, ["macro_"])
         sets["M2"] = extra_cols(pnl, ["macro_", "bb_"])
-    calib_all, byv_all = [], []
+    calib_all, byv_all, hists = [], [], []
     for name in [s.strip() for s in a.feature_sets.split(",") if s.strip() in sets]:
         feats = nums + age_cols + sets[name]
         tr = train.fillna(0.0, subset=sets[name]) if sets[name] else train
@@ -205,6 +212,7 @@ def main():
                                              F.sum("p").alias("expected")).orderBy("period").toPandas())
         cal["model"] = name
         calib_all.append(cal)
+        hists.append(spark_month_hist(scored).toPandas().assign(model=name))
         # AUC / KS: all events + a uniform 5% of non-events (uniform sub-sampling of negatives leaves AUC/KS unbiased)
         smp = scored.where((F.col("label") == 1) | (F.rand(seed=11) < 0.05)).toPandas()
         byv = scores_by_vintage(smp).assign(model=f"hazard_{name}")
@@ -218,6 +226,7 @@ def main():
         coef_table(mdl, feats, CATS, tr).to_csv(os.path.join(out, f"coefficients_hazard_{name}.csv"), index=False)
         print(name, json.dumps({k: v for k, v in metrics[f"hazard_{name}"].items() if k != "features"}, indent=1))
 
+    pd.concat(hists).to_parquet(os.path.join(out, "hazard_month_hist.parquet"), index=False)
     cal = pd.concat(calib_all)
     cal.to_csv(os.path.join(out, "calibration_by_month.csv"), index=False)
     pd.concat(byv_all).to_csv(os.path.join(out, "auc_ks_by_vintage_hazard.csv"), index=False)

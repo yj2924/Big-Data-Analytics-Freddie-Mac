@@ -1,0 +1,55 @@
+state,district_num,split,check,note
+CT,1,1,0,Fairfield County is in NY (2)
+ME,1,0,0,
+MA,1,0,0,
+NH,1,0,0,
+RI,1,0,0,
+VT,1,0,0,
+NY,2,0,0,
+NJ,2,1,0,southern NJ is in Philadelphia (3)
+PR,2,0,0,
+VI,2,0,0,
+PA,3,1,0,western PA (Pittsburgh) is in Cleveland (4)
+DE,3,0,0,
+OH,4,0,0,
+VA,5,0,0,
+MD,5,0,0,
+DC,5,0,0,
+NC,5,0,0,
+SC,5,0,0,
+WV,5,1,0,northern panhandle is in Cleveland (4)
+GA,6,0,0,
+FL,6,0,0,
+AL,6,0,0,
+TN,6,1,0,western TN (Memphis) is in St. Louis (8)
+LA,6,1,0,northern LA is in Dallas (11)
+MS,6,1,1,northern MS is in St. Louis (8)
+IL,7,1,0,southern IL is in St. Louis (8)
+IN,7,1,0,southern IN is in St. Louis (8)
+IA,7,0,0,
+MI,7,1,0,Upper Peninsula is in Minneapolis (9)
+WI,7,1,0,northern WI is in Minneapolis (9)
+AR,8,0,0,
+MO,8,1,0,western MO (Kansas City) is in Kansas City (10)
+KY,8,1,1,eastern KY is in Cleveland (4)
+MN,9,0,0,
+MT,9,0,0,
+ND,9,0,0,
+SD,9,0,0,
+CO,10,0,0,
+KS,10,0,0,
+NE,10,0,0,
+OK,10,0,0,
+WY,10,0,0,
+NM,10,1,1,southern NM is in Dallas (11)
+TX,11,0,0,
+AK,12,0,0,
+AZ,12,0,0,
+CA,12,0,0,
+HI,12,0,0,
+ID,12,0,0,
+NV,12,0,0,
+OR,12,0,0,
+UT,12,0,0,
+WA,12,0,0,
+GU,12,0,0,

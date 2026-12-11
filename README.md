@@ -19,6 +19,10 @@ Downloaded from Freddie Mac Clarity (free registration). Standard dataset: about
    9.0 GB text); 2012 has 2,033,338 / 185,759,800 (2.84 GB, 21.2 GB); 2020 has 3,913,740 / 210,676,534
    (3.38 GB, 24.4 GB).
 
+**Sample first (TA feedback, draft).** All modelling (M0/M1/M2, stress test) runs on the sample, which covers
+every vintage 1999-2026. The full 2006/2012/2020 vintages are a stretch goal (re-run the final model on
+Dataproc to show scale), not a dependency.
+
 Per-quarter counts: `results/full_stats.csv`. Data profile (missing rates, ranges, duplicates):
 `results/profile_sample.json`, `results/profile_full.json`.
 
@@ -37,6 +41,18 @@ forbearance (assistance status F) or the delinquency is flagged disaster-related
 82 % of the loans that reached 90 DPD in 2020 were in COVID forbearance; counting them would turn a policy
 program into "defaults" (monthly default rate 175 per 10,000 in June 2020 vs about 5 in normal months).
 The raw definition is kept as a sensitivity check (`--definition d90`, results in `results/*_d90raw/`).
+
+**Competing risks: prepayment (draft, answers TA feedback).** A loan can leave by default or by prepayment
+(zero-balance code 01), and a prepaid loan can no longer default. We **restrict the risk set**: the hazard
+model is a cause-specific hazard for default, and a prepaid loan contributes at-risk months only up to its
+last reported month, then leaves without an event (censored; `02_build_panel.py` keeps months up to default or
+the last reported month). Coefficients and the M0/M1/M2 metrics are therefore about the monthly default
+hazard of loans that are still active. The 24-month loan-level model instead counts a payoff inside the window
+as a known non-default (`observed_24m = 1`). Turning monthly hazards into a cumulative default rate (stress
+test) also needs the prepayment hazard, because fewer payoffs in an adverse scenario leave more loans exposed
+to default. The stress test therefore adds a multinomial monthly model (current / default / prepay, Spark
+`LogisticRegression(family="multinomial")`). Cumulative default to month T = Σ_t S(t−1) · h_default(t), where
+S is survival from both exits.
 
 ## Pipeline (PySpark; same code locally and on Dataproc)
 
@@ -95,8 +111,17 @@ Beige Book (M2) features are meant to close.
 * **M2** M1 + all columns starting with `bb_` (Beige Book LLM scores for the state's Fed district)
 
 Use only information available at `period` (e.g. the Beige Book issue released before that month) to avoid
-look-ahead bias. Same out-of-time split and metrics for all three, so the M2 − M1 difference answers the
-project question.
+look-ahead bias. Same out-of-time split and metrics for all three.
+
+**Framing after TA feedback (draft).** The headline result is the default model with macro data (M1) and the
+stress test. **M2 is an ablation over a strong FRED-only M1**, not the headline. The Beige Book scores only
+vary by district × issue: 2,772 district reports in 1998-2026, of which 1,644 feed the training months
+(1999-2015) and 1,020 the test months (2016-01 to 2026-06), whatever the number of loan-months. So:
+1. M1 must be strong first: all states, release lags, changes (HPI year-over-year, unemployment change).
+2. Few text features: 3 scores (+3 changes at most).
+3. Confidence interval for M2 − M1 by resampling test months, not loans (loans in one district-month share a score).
+4. Placebo: refit M2 with shuffled scores (`03_build_bb_features.py --placebo shuffle_district|shuffle_time`).
+   A real signal should beat both shuffles.
 
 ## Repository layout
 

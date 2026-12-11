@@ -1,0 +1,73 @@
+level,topic,series,lag_months,rho,n,expected_sign,rho_expected_dir
+national,labor,UNRATE diff,-12,-0.34,231,-1,0.34
+national,labor,UNRATE diff,-9,-0.493,231,-1,0.493
+national,labor,UNRATE diff,-6,-0.412,231,-1,0.412
+national,labor,UNRATE diff,-3,-0.528,231,-1,0.528
+national,labor,UNRATE diff,0,-0.549,231,-1,0.549
+national,labor,UNRATE diff,3,-0.41,229,-1,0.41
+national,labor,UNRATE diff,6,-0.334,227,-1,0.334
+national,labor,UNRATE diff,9,-0.284,225,-1,0.284
+national,labor,UNRATE diff,12,-0.11,224,-1,0.11
+national,labor,PAYEMS pct,-12,0.29,231,1,0.29
+national,labor,PAYEMS pct,-9,0.409,231,1,0.409
+national,labor,PAYEMS pct,-6,0.457,231,1,0.457
+national,labor,PAYEMS pct,-3,0.493,231,1,0.493
+national,labor,PAYEMS pct,0,0.691,231,1,0.691
+national,labor,PAYEMS pct,3,0.557,229,1,0.557
+national,labor,PAYEMS pct,6,0.514,227,1,0.514
+national,labor,PAYEMS pct,9,0.501,225,1,0.501
+national,labor,PAYEMS pct,12,0.431,224,1,0.431
+national,housing,HOUST pct,-12,0.107,231,1,0.107
+national,housing,HOUST pct,-9,0.215,231,1,0.215
+national,housing,HOUST pct,-6,0.26,231,1,0.26
+national,housing,HOUST pct,-3,0.236,231,1,0.236
+national,housing,HOUST pct,0,0.41,231,1,0.41
+national,housing,HOUST pct,3,0.243,229,1,0.243
+national,housing,HOUST pct,6,0.148,227,1,0.148
+national,housing,HOUST pct,9,0.172,225,1,0.172
+national,housing,HOUST pct,12,0.048,224,1,0.048
+national,housing,CSUSHPISA pct,-12,-0.108,231,1,-0.108
+national,housing,CSUSHPISA pct,-9,-0.028,231,1,-0.028
+national,housing,CSUSHPISA pct,-6,0.095,231,1,0.095
+national,housing,CSUSHPISA pct,-3,0.211,231,1,0.211
+national,housing,CSUSHPISA pct,0,0.382,230,1,0.382
+national,housing,CSUSHPISA pct,3,0.494,228,1,0.494
+national,housing,CSUSHPISA pct,6,0.452,226,1,0.452
+national,housing,CSUSHPISA pct,9,0.427,224,1,0.427
+national,housing,CSUSHPISA pct,12,0.393,222,1,0.393
+national,credit,DRSFRMACBS diff,-12,-0.427,231,-1,0.427
+national,credit,DRSFRMACBS diff,-9,-0.485,231,-1,0.485
+national,credit,DRSFRMACBS diff,-6,-0.56,231,-1,0.56
+national,credit,DRSFRMACBS diff,-3,-0.551,229,-1,0.551
+national,credit,DRSFRMACBS diff,0,-0.548,227,-1,0.548
+national,credit,DRSFRMACBS diff,3,-0.557,225,-1,0.557
+national,credit,DRSFRMACBS diff,6,-0.529,224,-1,0.529
+national,credit,DRSFRMACBS diff,9,-0.495,221,-1,0.495
+national,credit,DRSFRMACBS diff,12,-0.436,219,-1,0.436
+national,credit,DRTSCILM level,-12,-0.334,231,-1,0.334
+national,credit,DRTSCILM level,-9,-0.423,231,-1,0.423
+national,credit,DRTSCILM level,-6,-0.499,231,-1,0.499
+national,credit,DRTSCILM level,-3,-0.576,231,-1,0.576
+national,credit,DRTSCILM level,0,-0.673,231,-1,0.673
+national,credit,DRTSCILM level,3,-0.688,229,-1,0.688
+national,credit,DRTSCILM level,6,-0.575,227,-1,0.575
+national,credit,DRTSCILM level,9,-0.455,225,-1,0.455
+national,credit,DRTSCILM level,12,-0.343,224,-1,0.343
+"district, within issue",labor,stateUR diff,-12,-0.005,2748,-1,0.005
+"district, within issue",labor,stateUR diff,-9,-0.035,2748,-1,0.035
+"district, within issue",labor,stateUR diff,-6,-0.055,2748,-1,0.055
+"district, within issue",labor,stateUR diff,-3,-0.042,2748,-1,0.042
+"district, within issue",labor,stateUR diff,0,-0.058,2748,-1,0.058
+"district, within issue",labor,stateUR diff,3,-0.043,2724,-1,0.043
+"district, within issue",labor,stateUR diff,6,-0.052,2700,-1,0.052
+"district, within issue",labor,stateUR diff,9,-0.028,2676,-1,0.028
+"district, within issue",labor,stateUR diff,12,-0.036,2664,-1,0.036
+"district, within issue",housing,stateBPPRIVSA pct,-12,0.009,2723,1,0.009
+"district, within issue",housing,stateBPPRIVSA pct,-9,-0.004,2725,1,-0.004
+"district, within issue",housing,stateBPPRIVSA pct,-6,0.034,2724,1,0.034
+"district, within issue",housing,stateBPPRIVSA pct,-3,0.047,2724,1,0.047
+"district, within issue",housing,stateBPPRIVSA pct,0,0.018,2724,1,0.018
+"district, within issue",housing,stateBPPRIVSA pct,3,0.005,2703,1,0.005
+"district, within issue",housing,stateBPPRIVSA pct,6,0.022,2680,1,0.022
+"district, within issue",housing,stateBPPRIVSA pct,9,0.019,2656,1,0.019
+"district, within issue",housing,stateBPPRIVSA pct,12,0.001,2632,1,0.001

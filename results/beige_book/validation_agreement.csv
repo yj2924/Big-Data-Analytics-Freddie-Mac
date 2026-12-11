@@ -1,0 +1,4 @@
+comparison,topic,n,exact,within_1,kappa_qw,kappa_ci95
+stability_main_vs_rerun1,housing,100,0.98,1.0,0.988,0.97 to 1.00
+stability_main_vs_rerun1,labor,100,1.0,1.0,1.0,1.00 to 1.00
+stability_main_vs_rerun1,credit,100,0.98,1.0,0.983,0.96 to 1.00

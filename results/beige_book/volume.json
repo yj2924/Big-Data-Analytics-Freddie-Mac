@@ -1,0 +1,14 @@
+{
+  "source": "https://www.minneapolisfed.org/beige-book-reports/",
+  "years": "1998-2026",
+  "issues": 232,
+  "district_reports": 2784,
+  "national_summaries": 232,
+  "total_words_district_reports": 3211333,
+  "median_words_per_district_report": 1162,
+  "parquet_mb": 23.67,
+  "raw_json_mb": 27.0,
+  "first_release": "1998-01-21",
+  "last_release": "2026-11-25",
+  "problems": 1
+}

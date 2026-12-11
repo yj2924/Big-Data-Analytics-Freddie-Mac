@@ -1,0 +1,68 @@
+{
+ "national": {
+  "labor~UNRATE_diff": {
+   "rho": -0.549,
+   "p": 1.4835247780358062e-19,
+   "n": 231,
+   "expected_sign": -1
+  },
+  "labor~PAYEMS_pct": {
+   "rho": 0.691,
+   "p": 3.4820586762160105e-34,
+   "n": 231,
+   "expected_sign": 1
+  },
+  "housing~HOUST_pct": {
+   "rho": 0.41,
+   "p": 8.67246583216501e-11,
+   "n": 231,
+   "expected_sign": 1
+  },
+  "housing~CSUSHPISA_pct": {
+   "rho": 0.382,
+   "p": 2.1222538616650356e-09,
+   "n": 230,
+   "expected_sign": 1
+  },
+  "credit~DRSFRMACBS_diff": {
+   "rho": -0.548,
+   "p": 3.6737135500436017e-19,
+   "n": 227,
+   "expected_sign": -1
+  },
+  "credit~DRTSCILM_level": {
+   "rho": -0.673,
+   "p": 8.222463094783181e-32,
+   "n": 231,
+   "expected_sign": -1
+  }
+ },
+ "district": {
+  "labor~<state>UR_diff": {
+   "pooled": {
+    "rho": -0.432,
+    "p": 1.242364335849905e-125,
+    "n": 2748
+   },
+   "within_issue": {
+    "rho": -0.058,
+    "p": 0.0022983052814846165,
+    "n": 2748
+   },
+   "expected_sign": -1
+  },
+  "housing~<state>BPPRIVSA_pct": {
+   "pooled": {
+    "rho": 0.175,
+    "p": 3.908348579090896e-20,
+    "n": 2727
+   },
+   "within_issue": {
+    "rho": 0.018,
+    "p": 0.3354712441296064,
+    "n": 2724
+   },
+   "expected_sign": 1
+  }
+ }
+}

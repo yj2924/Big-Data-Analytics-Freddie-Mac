@@ -1,0 +1,110 @@
+{
+ "reports": 2784,
+ "report_level_spearman": {
+  "housing": {
+   "rho": 0.671,
+   "p": 0.0,
+   "n": 2739
+  },
+  "labor": {
+   "rho": 0.523,
+   "p": 7.805376795697724e-194,
+   "n": 2758
+  },
+  "credit": {
+   "rho": 0.559,
+   "p": 2.17327196279907e-201,
+   "n": 2454
+  }
+ },
+ "fred": {
+  "national labor~UNRATE_diff": {
+   "llm": -0.547,
+   "word_count": -0.536,
+   "expected_sign": -1
+  },
+  "national labor~PAYEMS_pct": {
+   "llm": 0.691,
+   "word_count": 0.599,
+   "expected_sign": 1
+  },
+  "national housing~HOUST_pct": {
+   "llm": 0.413,
+   "word_count": 0.335,
+   "expected_sign": 1
+  },
+  "national housing~CSUSHPISA_pct": {
+   "llm": 0.382,
+   "word_count": 0.555,
+   "expected_sign": 1
+  },
+  "national credit~DRSFRMACBS_diff": {
+   "llm": -0.548,
+   "word_count": -0.432,
+   "expected_sign": -1
+  },
+  "national credit~DRTSCILM_level": {
+   "llm": -0.673,
+   "word_count": -0.622,
+   "expected_sign": -1
+  },
+  "district pooled labor~<state>UR_diff": {
+   "llm": -0.431,
+   "word_count": -0.379,
+   "expected_sign": -1
+  },
+  "district within_issue labor~<state>UR_diff": {
+   "llm": -0.057,
+   "word_count": -0.046,
+   "expected_sign": -1
+  },
+  "district pooled housing~<state>BPPRIVSA_pct": {
+   "llm": 0.175,
+   "word_count": 0.138,
+   "expected_sign": 1
+  },
+  "district within_issue housing~<state>BPPRIVSA_pct": {
+   "llm": 0.018,
+   "word_count": 0.025,
+   "expected_sign": 1
+  }
+ },
+ "house_prices_3m_ahead": {
+  "past prices": {
+   "r2_all_years": 0.4871048390458862,
+   "t": {},
+   "rmse_test": 1.494942948022479,
+   "n": 227,
+   "n_test": 83
+  },
+  "+ word count": {
+   "r2_all_years": 0.5522152142672697,
+   "t": {
+    "word_count": 3.592843486443545
+   },
+   "rmse_test": 1.418298989175597,
+   "n": 227,
+   "n_test": 83
+  },
+  "+ LLM": {
+   "r2_all_years": 0.6134439312267386,
+   "t": {
+    "llm": 4.338620935068845
+   },
+   "rmse_test": 1.3029499169123406,
+   "n": 227,
+   "n_test": 83
+  },
+  "+ both": {
+   "r2_all_years": 0.6252394734705236,
+   "t": {
+    "word_count": -2.380932391358025,
+    "llm": 4.224589642403194
+   },
+   "rmse_test": 1.2748844259342071,
+   "n": 227,
+   "n_test": 83
+  }
+ },
+ "llm_vs_word_count_dm_t": 1.5254887033905837
+}

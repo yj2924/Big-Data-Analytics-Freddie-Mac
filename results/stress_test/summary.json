@@ -1,0 +1,47 @@
+{
+ "train_rows_by_label": {
+  "current": 1778855,
+  "prepay": 536734,
+  "default": 39097
+ },
+ "test_predicted_over_actual": {
+  "default": 1.1762996410271507,
+  "prepay": 1.3752665609591077
+ },
+ "cohort_month": "2026-06-01",
+ "active_loans": 348777,
+ "cohort_loans": 99861,
+ "horizon_months": 36,
+ "features": [
+  "macro_unemp",
+  "macro_hpi_yoy",
+  "macro_mortgage_rate"
+ ],
+ "scenarios": {
+  "baseline": {
+   "ur": 0.0,
+   "hpi_yoy": null,
+   "rate": 0.0
+  },
+  "adverse": {
+   "ur": 3.0,
+   "hpi_yoy": -10.0,
+   "rate": -0.75
+  },
+  "severely adverse": {
+   "ur": 5.5,
+   "hpi_yoy": -20.0,
+   "rate": -1.5
+  }
+ },
+ "cumulative_default_at_horizon": {
+  "adverse": 0.03554,
+  "baseline": 0.01749,
+  "severely adverse": 0.06387
+ },
+ "cumulative_prepay_at_horizon": {
+  "adverse": 0.433,
+  "baseline": 0.4689,
+  "severely adverse": 0.411
+ }
+}
