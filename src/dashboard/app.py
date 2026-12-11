@@ -20,7 +20,7 @@ WINDOW_LABELS = {"whole test period": ("All test months", "2016–2026"), "COVID
                  "rate hikes 2022-23": ("Rate hikes", "2022–2023")}
 MODELS = "models_final"
 STATE_MAP_FILE = P("src", "c_text", "state_to_district_draft.csv")
-MAP_CONFIG = {"topojsonURL": "/app/static/", "displayModeBar": False}
+MAP_CONFIG = {"topojsonURL": "app/static/", "displayModeBar": False}
 CHART_CONFIG = {"displayModeBar": False}
 
 st.set_page_config(page_title="Mortgage Risk Dashboard", layout="wide")
