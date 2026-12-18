@@ -21,3 +21,5 @@ Results
 3. M1 macro odds ratios per +1 pp: unemployment 1.148, HPI yoy 0.960, 30-year mortgage rate 0.982.
 4. Largest remaining miss: 2020 (predicted / actual 2.79), when unemployment jumped but defaults
    were suspended by COVID forbearance.
+Note: Final numbers are in results/models_final/.
+Please use the final results for the report and presentation.
