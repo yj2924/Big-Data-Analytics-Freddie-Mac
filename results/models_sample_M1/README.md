@@ -1,7 +1,5 @@
 # Hazard models M0 vs M1 (sample data, rerun 2026-12-08)
 
-Earlier M0 vs M1 run by Member B. The final M0 / M1 / M2 numbers used in the report are in `results/models_final/`.
-
 Command (Spark 3.5.3 local[2], Java 17, 2 vCPU / 7 GB RAM cloud VM):
 
     python src/a_model/05_baseline_models.py --parquet <parquet/sample> --model <model/sample> \
@@ -23,3 +21,5 @@ Results
 3. M1 macro odds ratios per +1 pp: unemployment 1.148, HPI yoy 0.960, 30-year mortgage rate 0.982.
 4. Largest remaining miss: 2020 (predicted / actual 2.79), when unemployment jumped but defaults
    were suspended by COVID forbearance.
+Note: Final numbers are in results/models_final/.
+Please use the final results for the report and presentation.
