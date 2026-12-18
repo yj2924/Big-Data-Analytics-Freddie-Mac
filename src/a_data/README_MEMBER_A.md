@@ -121,7 +121,7 @@ results/full_stats.csv                          per-quarter sizes of the full vi
                            loan-age groups, event), written by 05_baseline_models.py and used as input
                            for the M1 run and Stress Test 1; not committed because it is built from the
                            licensed Freddie Mac data (rerun 05_baseline_models.py to rebuild it)
-docs/                      slides 2-3 content and figures
+docs/                      slide figures
 ```
 
 Notes on `results/models_sample/`
