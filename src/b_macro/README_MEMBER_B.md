@@ -32,7 +32,7 @@ Historical FRED data may contain revisions, and the state-to-district mapping do
 |---|---|
 | build_macro.py | Collects and processes FRED data |
 | district_mapping.py | Creates the state-to-Fed district mapping |
-| stress_test.py | Performs mortgage default stress testing |
+| stress_test_1.py | Stress Test 1, outputs in `results/stress_test_1/` |
 | plot_macro.py | Visualizes macroeconomic trends |
 
 ## Data Outputs

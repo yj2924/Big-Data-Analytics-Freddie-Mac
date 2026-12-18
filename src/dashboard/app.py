@@ -10,6 +10,7 @@ P = lambda *a: os.path.join(ROOT, *a)
 TOPICS = ["housing", "labor", "credit"]
 NAVY, ORANGE, INK, SLATE, MIST, RULE, PALE = "#073560", "#C9701E", "#1A1A1A", "#5B6B79", "#EDF3F7", "#C8D6E2", "#A9B6C2"
 FONT = "Helvetica Neue, Helvetica, Arial, sans-serif"
+SERIF = "Georgia, Times New Roman, serif"
 DIVERGING = [[0.0, "#A2560F"], [0.25, "#E8B98C"], [0.5, "#EEF0F2"], [0.75, "#8FAACB"], [1.0, NAVY]]
 MODEL_COLORS = {"M0": PALE, "M1": NAVY, "M2": ORANGE}
 MODEL_LABELS = {"M0": "Loan traits only", "M1": "+ FRED economy", "M2": "+ Beige Book text"}
@@ -34,18 +35,29 @@ header[data-testid="stHeader"] {{ height: 0; background: transparent; }}
 [class*="st-key-band"] {{ width: 100vw !important; max-width: none; margin-left: calc(50% - 50vw); padding: 2.6rem 3rem 2.8rem; }}
 .st-key-band_mast {{ background: {NAVY}; padding-top: 2.4rem; padding-bottom: 2.2rem; }}
 [class*="st-key-band_mist"] {{ background: {MIST}; }}
-.mast h1 {{ color: #FFFFFF; font-size: 2.7rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; margin: 0; padding: 0; }}
-.mast p {{ color: #C9D6E3; font-size: 1.05rem; margin: .7rem 0 0; max-width: 46ch; line-height: 1.45; }}
-.fed {{ border-left: 1px solid rgba(255,255,255,.28); padding-left: 2rem; }}
+.mast .kick {{ color: #C9D6E3; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .8rem; }}
+.mast h1 {{ white-space: nowrap; color: #FFFFFF; font-size: 2.7rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; margin: 0; padding: 0; }}
+.mast p {{ color: #FFFFFF; font-size: 1.1rem; margin: .7rem 0 0; line-height: 1.4; white-space: nowrap; }}
+.mast .by {{ color: #C9D6E3; font-size: .9rem; margin-top: 1.1rem; }}
+.mast .by a {{ color: #FFFFFF; }}
+.fed {{ border-left: 1px solid rgba(255,255,255,.28); padding-left: clamp(1.4rem, 2.5vw, 2.4rem); margin-left: auto; width: fit-content; max-width: 100%; }}
 .fed .when {{ color: #C9D6E3; font-size: .95rem; margin: 0 0 .9rem; }}
-.fed .row {{ display: flex; gap: 2.6rem; }}
-.fed .num {{ color: #FFFFFF; font-size: 2.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }}
+.fed .row {{ display: flex; gap: clamp(1.6rem, 3vw, 3.4rem); }}
+.fed .num {{ color: #FFFFFF; font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }}
 .fed .lab {{ color: #FFFFFF; font-size: 1rem; margin-top: .45rem; }}
 .fed .chg {{ color: #C9D6E3; font-size: .85rem; margin-top: .15rem; }}
+.sec {{ margin-bottom: 1.2rem; }}
 .sec h2 {{ color: {NAVY}; font-size: 2rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; margin: 0; padding: 0; }}
 .sec p {{ color: {SLATE}; font-size: 1.05rem; line-height: 1.5; margin: .55rem 0 1.4rem; max-width: 70ch; }}
 .sub {{ color: {INK}; font-size: 1.05rem; font-weight: 700; margin: 0 0 .3rem; }}
 .note {{ color: {SLATE}; font-size: .88rem; line-height: 1.45; margin-top: .2rem; max-width: 70ch; }}
+.pq {{ margin-top: .9rem; padding-top: .9rem; border-top: 1px solid {RULE}; }}
+.pq .row {{ display: grid; grid-template-columns: 4.4rem 1fr; gap: 1.2rem; align-items: start; }}
+.pq .sc {{ font-size: 2.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }}
+.pq .tp {{ color: {SLATE}; font-size: .85rem; margin-top: .3rem; }}
+.pq .qt {{ font-family: {SERIF} !important; color: {INK}; font-size: 1.12rem; font-style: italic; line-height: 1.5; margin-top: .1rem; }}
+.pq .src {{ color: {SLATE}; font-size: .82rem; margin-top: .6rem; }}
+.pq .oth {{ color: {SLATE}; font-size: .85rem; margin-top: .8rem; padding-top: .55rem; border-top: 1px solid {RULE}; }}
 .ev {{ display: grid; grid-template-columns: 3.2rem 5.2rem 1fr; gap: .2rem .6rem; align-items: baseline; padding: .7rem 0; border-top: 1px solid {RULE}; }}
 .ev .s {{ font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }}
 .ev .t {{ font-size: 1rem; color: {INK}; }}
@@ -55,15 +67,22 @@ header[data-testid="stHeader"] {{ height: 0; background: transparent; }}
 .board {{ width: 100%; border-collapse: collapse; border: none !important; background: transparent !important; }}
 .board tr {{ background: transparent !important; border: none !important; }}
 .board td, .board th {{ border: none !important; background: transparent !important; }}
-.board td {{ padding: .85rem .4rem .85rem 0; border-top: 1px solid {RULE} !important; vertical-align: baseline; }}
-.board th {{ color: {SLATE}; font-weight: 400; font-size: .88rem; text-align: left; padding: 0 .4rem .4rem 0; }}
-.board .m {{ font-size: 1.15rem; font-weight: 700; color: {INK}; width: 3rem; }}
+.board td {{ padding: .6rem .6rem .6rem 0; border-top: 1px solid {RULE} !important; vertical-align: baseline; }}
+.board th {{ color: {SLATE}; font-weight: 400; font-size: .88rem; text-align: left; padding: 0 .4rem .4rem 0; white-space: nowrap; }}
+.board .m {{ font-size: 1rem; font-weight: 700; color: {INK}; width: 2.6rem; }}
 .board .d {{ font-size: .98rem; color: {SLATE}; }}
-.board .r {{ font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }}
+.board .r {{ font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }}
 .board .a {{ font-size: 1rem; color: {INK}; font-variant-numeric: tabular-nums; text-align: right; }}
 .stat .n {{ color: {NAVY}; font-size: 2.3rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }}
 .stat .l {{ color: {INK}; font-size: 1rem; margin-top: .35rem; }}
 .stat .x {{ color: {SLATE}; font-size: .88rem; line-height: 1.45; margin-top: .25rem; max-width: 34ch; }}
+.st-key-topic_ctl [data-testid="stButtonGroup"] {{ width: fit-content !important; margin-left: auto; }}
+.st-key-topic_ctl [data-testid="stButtonGroup"] > div {{ flex-wrap: nowrap; }}
+.st-key-topic_ctl button {{ flex: 0 0 auto; min-width: 0; white-space: nowrap; }}
+@media (max-width: 1250px) {{
+  .mast h1, .mast p {{ white-space: normal; }}
+  .st-key-topic_ctl [data-testid="stButtonGroup"] > div {{ flex-wrap: wrap; justify-content: flex-end; }}
+}}
 [data-testid="stWidgetLabel"] p {{ color: {SLATE}; font-size: .9rem; }}
 </style>""", unsafe_allow_html=True)
 
@@ -123,15 +142,16 @@ def read_csv(*path):
 def style(fig, height=360, ytitle=None):
     fig.update_layout(height=height, margin=dict(l=4, r=8, t=8, b=4), paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(0,0,0,0)", font=dict(family=FONT, color=SLATE, size=14),
-                      legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, title=None, font=dict(color=INK)),
+                      legend=dict(orientation="h", y=1, yanchor="top", x=0.01, xanchor="left", title=None,
+                                  font=dict(color=INK, size=12), bgcolor="rgba(0,0,0,0)", borderwidth=0),
                       hoverlabel=dict(bgcolor="white", font_color=INK, font_family=FONT))
     fig.update_xaxes(showgrid=False, linecolor=RULE, tickfont_color=SLATE)
     fig.update_yaxes(gridcolor="#E3E8ED", zerolinecolor=RULE, tickfont_color=SLATE, title=ytitle, title_font_color=SLATE)
     return fig
 
 
-def section(title, dek):
-    st.markdown(f"<div class='sec'><h2>{title}</h2><p>{dek}</p></div>", unsafe_allow_html=True)
+def section(title, dek=""):
+    st.markdown(f"<div class='sec'><h2>{title}</h2></div>", unsafe_allow_html=True)
 
 
 def sign_color(v):
@@ -152,8 +172,12 @@ nat_by_issue = scores.groupby("release_date")[TOPICS].mean().sort_index()
 last, prev = nat_by_issue.index[-1], nat_by_issue.index[-2]
 
 with st.container(key="band_mast"):
-    left, right = st.columns([5, 6], gap="large")
-    left.markdown("<div class='mast'><h1>Mortgage risk dashboard</h1><p>Loans, the economy and Fed text</p></div>", unsafe_allow_html=True)
+    left, right = st.columns([6, 5], gap="large")
+    left.markdown("<div class='mast'><div class='kick'>EECS E6893 Big Data Analytics · Fall 2026</div>"
+                  "<h1>Loans, Macro and Text</h1><p>Mortgage default risk with LLM-scored Beige Book signals</p>"
+                  "<div class='by'>Wanqing Zhao, Yuxuan Ji, Alisa (Jiayi) He · "
+                  "<a href='https://github.com/yj2924/Big-Data-Analytics-Freddie-Mac'>Code on GitHub</a></div></div>",
+                  unsafe_allow_html=True)
     cells = "".join(
         f"<div><div class='num'>{nat_by_issue.loc[last, t]:+.2f}</div><div class='lab'>{t}</div>"
         f"<div class='chg'>{nat_by_issue.loc[last, t] - nat_by_issue.loc[prev, t]:+.2f}</div></div>"
@@ -181,17 +205,17 @@ def pick_state():
 
 with st.container(key="band_text"):
     section("Beige Book scores by state", "Gemini scores each district report from −2 to +2 and quotes its evidence.")
-    c1, c2, c3 = st.columns([1, 3, 2], gap="medium")
+    c1, c2, c3 = st.columns([1.7, 4.3, 2.2], gap="large")
     states = sorted(smap["state"])
     st.session_state.setdefault("state", "CA" if "CA" in states else states[0])
     state = c1.selectbox("State", states, key="state", format_func=lambda x: STATE_NAMES.get(x, x))
     month = c2.select_slider("Month", options=months, value=pd.Timestamp("2008-10-01"),
                              format_func=lambda m: pd.Timestamp(m).strftime("%b %Y"))
-    topic = c3.segmented_control("Topic", TOPICS, default="housing") or "housing"
+    topic = c3.segmented_control("Topic", TOPICS, default="housing", key="topic_ctl") or "housing"
     month = pd.Timestamp(month)
     dnum = int(smap.loc[smap["state"] == state, "district_num"].iloc[0])
 
-    left, right = st.columns([5, 6], gap="large")
+    left, right = st.columns([6, 6], gap="large")
     with left:
         m = feats[feats["period"] == month].merge(smap[["state", "district_num"]], on="state")
         m["district"] = m["district_num"].map(DISTRICTS)
@@ -199,7 +223,7 @@ with st.container(key="band_text"):
             locations=m["state"], z=m[f"bb_{topic}"], locationmode="USA-states", zmin=-2, zmax=2,
             colorscale=DIVERGING, marker_line_color="#FFFFFF", marker_line_width=0.8, customdata=m[["district"]],
             selected=dict(marker=dict(opacity=1)), unselected=dict(marker=dict(opacity=1)),
-            colorbar=dict(title=None, thickness=10, len=0.8, tickvals=[-2, -1, 0, 1, 2], outlinewidth=0,
+            colorbar=dict(title=None, thickness=8, len=0.8, orientation="h", x=0.5, xanchor="center", y=-0.02, yanchor="top", tickangle=0, tickfont=dict(size=11), tickvals=[-2, -1, 0, 1, 2], outlinewidth=0,
                           ticktext=["−2 sharp decline", "−1", "0 flat", "+1", "+2 strong gain"]),
             hovertemplate="%{location}, " + "%{customdata[0]} Fed<br>" + topic + " score %{z}<extra></extra>"))
         sel = m[m["state"] == state]
@@ -211,7 +235,8 @@ with st.container(key="band_text"):
         fig.update_layout(clickmode="event+select", dragmode=False)
         st.markdown(f"<div class='sub'>{topic.capitalize()} score, {month:%B %Y}. Click a state to focus on it</div>",
                     unsafe_allow_html=True)
-        st.plotly_chart(style(fig, 360), use_container_width=True, config=MAP_CONFIG, key="map",
+        st.plotly_chart(style(fig, 410).update_geos(domain=dict(x=[0, 1], y=[0.08, 1])).update_layout(margin=dict(l=0, r=0, t=0, b=40)),
+                        use_container_width=True, config=MAP_CONFIG, key="map",
                         on_select=pick_state, selection_mode="points")
 
     with right:
@@ -224,9 +249,9 @@ with st.container(key="band_text"):
                                  name=f"{DISTRICTS[dnum]} district", mode="lines", customdata=d[[topic]],
                                  line=dict(color=NAVY, width=2.4),
                                  hovertemplate=DISTRICTS[dnum] + " %{y:.2f} (this issue %{customdata[0]})<extra></extra>"))
-        fig.add_vline(x=month, line_color=ORANGE, line_width=1.5)
+        fig.add_shape(type="line", x0=month, x1=month, y0=-2.1, y1=2.2, line=dict(color=ORANGE, width=1.5))
         fig.update_layout(hovermode="x unified")
-        fig.update_yaxes(range=[-2.1, 2.1], tickvals=[-2, -1, 0, 1, 2])
+        fig.update_yaxes(range=[-2.1, 3], tickvals=[-2, -1, 0, 1, 2])
         st.markdown(f"<div class='sub'>{STATE_NAMES.get(state, state)}: {DISTRICTS[dnum]} Fed district over time</div>",
                     unsafe_allow_html=True)
         st.plotly_chart(style(fig, 250, "4-issue average"), use_container_width=True, config=CHART_CONFIG)
@@ -234,18 +259,18 @@ with st.container(key="band_text"):
         issue = d[d["release_date"] < month].tail(1)
         if len(issue):
             row = issue.iloc[0]
-            rows = ""
-            for t in TOPICS:
-                v = row[t]
-                score = "–" if pd.isna(v) else ("0" if v == 0 else f"{int(v):+d}")
-                quote = row[f"{t}_evidence"] or "Not discussed."
-                if t != topic and len(quote) > 90:
-                    quote = quote[:88].rsplit(" ", 1)[0] + "…"
-                rows += (f"<div class='ev {'on' if t == topic else 'off'}'><span class='s' style='color:{sign_color(v)}'>"
-                         f"{score}</span><span class='t'>{t}</span><span class='q'>“{quote}”</span></div>")
-            st.markdown(f"<div class='sub' style='margin-top:.6rem'>Evidence, {row['release_date']:%b %-d, %Y} "
-                        f"(<a href='{row['url']}'>source</a>)</div>{rows}",
-                        unsafe_allow_html=True)
+            mark = lambda x: "–" if pd.isna(x) else ("0" if x == 0 else f"{int(x):+d}".replace("-", "−"))
+            v = row[topic]
+            quote = row[f"{topic}_evidence"] or "Not discussed in this report."
+            others = " · ".join(f"{t} <b style='color:{sign_color(row[t])}'>{mark(row[t])}</b>"
+                                for t in TOPICS if t != topic)
+            st.markdown(
+                f"<div class='pq'><div class='row'><div><div class='sc' style='color:{sign_color(v)}'>{mark(v)}</div>"
+                f"<div class='tp'>{topic}</div></div><div><div class='qt'>“{quote}”</div>"
+                f"<div class='src'>{DISTRICTS[dnum]} Fed, {row['release_date']:%b %-d, %Y} · "
+                f"<a href='{row['url']}'>source</a></div></div></div>"
+                f"<div class='oth'>Same report: {others}</div></div>",
+                unsafe_allow_html=True)
 
 met = read_json("results", MODELS, "metrics.json") or {}
 with st.container(key="band_mist_models"):
@@ -264,6 +289,7 @@ with st.container(key="band_mist_models"):
             f"<td class='r'>{h[k]['expected_over_actual_defaults']:.2f}×</td><td class='a'>{h[k]['test_auc']:.3f}</td></tr>"
             if h[k] else f"<tr><td class='m'>{k}</td><td class='d'>{MODEL_LABELS[k]}</td><td class='a' colspan=2>pending</td></tr>"
             for k in MODEL_LABELS)
+        st.markdown("<div class='sub'>Test results, 2016–2026</div>", unsafe_allow_html=True)
         st.markdown(f"<table class='board'><tr><th></th><th></th><th style='text-align:right'>predicted ÷ actual</th>"
                     f"<th style='text-align:right'>AUC</th></tr>{body}</table>", unsafe_allow_html=True)
     with right:
@@ -285,12 +311,12 @@ with st.container(key="band_mist_models"):
                         unsafe_allow_html=True)
             st.plotly_chart(style(fig, 330), use_container_width=True, config=CHART_CONFIG)
 
-stress = read_csv("results", "stress_test", "scenarios.csv")
-summ = read_json("results", "stress_test", "summary.json")
+stress = read_csv("results", "stress_test_2", "scenarios.csv")
+summ = read_json("results", "stress_test_2", "summary.json")
 with st.container(key="band_stress"):
     if stress is None or summ is None:
         section("Stress test", "Baseline and adverse paths for the loans active today.")
-        pending("Scenario paths", "results/stress_test/scenarios.csv")
+        pending("Scenario paths", "results/stress_test_2/scenarios.csv")
     else:
         stress["period"] = pd.to_datetime(stress["period"])
         end = stress.sort_values("period").groupby("scenario")["cumulative_default_rate"].last()
@@ -313,8 +339,9 @@ with st.container(key="band_stress"):
             st.plotly_chart(style(fig, 330), use_container_width=True, config=CHART_CONFIG)
         with right:
             def shock(s):
-                hp = "" if s.get("hpi_yoy") is None else f", HPI growth {s['hpi_yoy']:+g}"
-                return f"Unemployment {s['ur']:+g}{hp}, rate {s['rate']:+g}"
+                g = lambda x, f: format(x, f).replace("-", "−")
+                hp = "" if s.get("hpi_yoy") is None else f", HPI growth to {g(s['hpi_yoy'], 'g')}%"
+                return f"Unemployment {g(s['ur'], '+g')} pp{hp}, rate {g(s['rate'], '+g')} pp"
             rows = ""
             for sc in order:
                 s = summ["scenarios"].get(sc, {})
@@ -323,6 +350,7 @@ with st.container(key="band_stress"):
                 rows += (f"<tr><td><div style='font-weight:700;color:{INK};font-size:1.05rem'>{sc.capitalize()}</div>"
                          f"<div class='note'>{desc}</div></td><td class='r' style='color:{SCENARIO_COLORS[sc]}'>"
                          f"{end[sc]:.1%}<div class='note' style='text-align:right'>{mult}</div></td></tr>")
+            st.markdown("<div class='sub'>Default by scenario</div>", unsafe_allow_html=True)
             st.markdown(f"<table class='board'><tr><th>Scenario</th><th style='text-align:right'>"
                         f"{summ['horizon_months']}-month default</th></tr>{rows}</table>", unsafe_allow_html=True)
 
@@ -369,6 +397,7 @@ with st.container(key="band_mist_ablation"):
                 rows += (f"<tr><td><div style='font-weight:700;color:{INK};font-size:1.05rem'>{name}</div>"
                          f"<div class='note'>{years}</div></td>"
                          f"<td class='r' style='color:{NAVY if r['ci_low'] > 0 else SLATE}'>{r['diff']:+.4f}</td></tr>")
+            st.markdown("<div class='sub'>Real Beige Book, by test window</div>", unsafe_allow_html=True)
             st.markdown(f"<table class='board'><tr><th>Window</th><th style='text-align:right'>AUC change</th></tr>"
                         f"{rows}</table>", unsafe_allow_html=True)
 

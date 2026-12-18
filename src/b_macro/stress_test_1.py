@@ -8,7 +8,7 @@ from pyspark.sql import functions as F
 from pyspark.ml.functions import vector_to_array
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--design',required=True); p.add_argument('--macro',required=True); p.add_argument('--month',default='2025-12-01'); p.add_argument('--out',default='results/member_b'); p.add_argument('--test-start',default='2016-01-01'); p.add_argument('--neg-rate',type=float,default=.05); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--design',required=True); p.add_argument('--macro',required=True); p.add_argument('--month',default='2025-12-01'); p.add_argument('--out',default='results/stress_test_1'); p.add_argument('--test-start',default='2016-01-01'); p.add_argument('--neg-rate',type=float,default=.05); a=p.parse_args()
     root=Path(__file__).resolve().parents[2]; spec=importlib.util.spec_from_file_location('a_model',root/'src/a_model/05_baseline_models.py'); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     spark=m.get_spark('member-b-stress'); out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
     d=spark.read.parquet(a.design).join(spark.read.parquet(a.macro),['state','period'],'left').withColumn('label',F.col('event').cast('double'))

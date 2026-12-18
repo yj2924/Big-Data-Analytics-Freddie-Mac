@@ -76,14 +76,14 @@ python src/c_text/06_update.py                            # 6. scrape and score 
 * The Beige Book adds no stable gain beyond FRED
 * The only gain is during the rate hikes, and it disappears when districts are shuffled
 
-## Stress Test 2 (`src/a_model/07_stress_test.py`)
+## Stress Test 2 (`src/a_model/07_stress_test_2.py`)
 
 * Competing risks: current, prepay, default, with the M1 features
 * 99,861 loans active in June 2026, 36 months, weighted by balance
 * The shock builds over 18 months, stays full to month 30, then fades
 
 ```bash
-python src/a_model/07_stress_test.py --parquet <parquet> --model <model>   # -> results/stress_test/
+python src/a_model/07_stress_test_2.py --parquet <parquet> --model <model>   # -> results/stress_test_2/
 ```
 
 | Scenario | Unemployment | House-price growth | Mortgage rate | 36-month default |

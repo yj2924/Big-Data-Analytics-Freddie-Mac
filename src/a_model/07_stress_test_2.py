@@ -60,7 +60,7 @@ def main():
     ap.add_argument("--parquet", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--macro", default="results/member_b/macro_features.parquet")
-    ap.add_argument("--out", default="results/stress_test")
+    ap.add_argument("--out", default="results/stress_test_2")
     ap.add_argument("--test-start", default="2016-01-01")
     ap.add_argument("--neg-rate", type=float, default=0.05)
     ap.add_argument("--start", default="", help="first month of the projection (default: last month in the panel)")

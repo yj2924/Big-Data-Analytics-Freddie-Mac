@@ -69,6 +69,7 @@ CLUSTER=... REGION=... BUCKET=... bash scripts/submit_dataproc.sh sample
 # Member B: FRED features and state-to-district map (details in src/b_macro/README_MEMBER_B.md)
 python src/b_macro/build_macro.py
 python src/b_macro/district_mapping.py
+python src/b_macro/stress_test_1.py --design <model/sample>/design_hazard --macro results/member_b/macro_features.parquet
 
 # M0 / M1 with the FRED features
 python src/a_model/05_baseline_models.py --parquet <parquet/sample> --model <model/sample> \
@@ -87,26 +88,30 @@ python src/a_model/05_baseline_models.py --parquet <parquet/sample> --model <mod
     --tag final --extra-features data/extra_features/extra_features.parquet \
     --feature-sets M0,M1,M2 --skip-loan-level
 python src/c_text/05_ablation.py --compare "M1 -> M2=<run>/hazard_month_hist.parquet:M1,<run>/hazard_month_hist.parquet:M2"
-python src/a_model/07_stress_test.py --parquet <parquet/sample> --model <model/sample>
+python src/a_model/07_stress_test_2.py --parquet <parquet/sample> --model <model/sample>
 streamlit run src/dashboard/app.py
 ```
 
 ## Repository layout
 
 ```
-src/common/        Freddie Mac file layout, Spark helpers
+src/common/        Freddie Mac file layout, Spark helpers, monthly histograms for the bootstrap
 src/a_data/        01 ingest, 02 panel + default label, 03 data profile, README_MEMBER_A.md
 src/a_model/       04 EDA, 05 default models (M0 / M1 / M2), 06 slide figures, 07 Stress Test 2
-src/b_macro/       FRED download and features, state-to-district map, Stress Test 1, README_MEMBER_B.md
+src/b_macro/       FRED features, state-to-district map, Stress Test 1, README_MEMBER_B.md
 src/c_text/        Beige Book scrape, LLM scoring, features, checks, placebo tests, updates, README.md
 src/dashboard/     Streamlit dashboard and its data bundle
 scripts/           run_local.sh, ingest_full_quarter.sh, submit_dataproc.sh, colab_run.sh
-results/           EDA, model, data-profile and FRED outputs (small files only)
-    models_final/          final M0 / M1 / M2 run
+results/
+    eda_sample/, eda_full/, eda_sample_d90raw/   data exploration
+    profile_sample.json, profile_full.json        data checks
+    member_b/              FRED features and state-to-district map
+    models_sample/         loan-level and hazard M0 results
+    models_sample_d90raw/  models with the raw 90-day label
+    models_sample_M1/      earlier M0 vs M1 run (Member B)
+    models_final/          final M0 / M1 / M2 run, used in the report
     beige_book/            Beige Book scores, checks and placebo tests
-    stress_test/           Stress Test 2 outputs
-6893_M1_and_stress_test_results/
-    M1_results/            M0 vs M1 run (Member B)
-    stress_test_results/   Stress Test 1 outputs (Member B)
-docs/              slide figures
+    stress_test_1/         Stress Test 1 outputs
+    stress_test_2/         Stress Test 2 outputs
+    slide_figures/         figures for the presentation
 ```

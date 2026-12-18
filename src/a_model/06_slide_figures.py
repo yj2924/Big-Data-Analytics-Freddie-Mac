@@ -1,6 +1,6 @@
 """Step 6 (Member A): presentation-ready figures built from the CSVs written by steps 4-5 (pandas only).
 
-  python src/a_model/06_slide_figures.py --eda results/eda_full --eda-raw results/eda_sample_d90raw --out docs/figures
+  python src/a_model/06_slide_figures.py --eda results/eda_full --eda-raw results/eda_sample_d90raw --out results/slide_figures
 """
 import argparse
 import os
@@ -57,7 +57,7 @@ def main():
     ap.add_argument("--eda", required=True)
     ap.add_argument("--eda-sample", default="results/eda_sample")
     ap.add_argument("--eda-raw", default="results/eda_sample_d90raw")
-    ap.add_argument("--out", default="docs/figures")
+    ap.add_argument("--out", default="results/slide_figures")
     ap.add_argument("--suffix", default="")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)

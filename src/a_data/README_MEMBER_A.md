@@ -92,7 +92,7 @@ For the 2005-08 vintages the gaps are about 2-4 times wider in percentage points
 **Vintages.** Cumulative default after 60 months (sample): 2006 10.9 %, 2007 13.8 %, 2012 1.4 %, 2020 1.0 %.
 The full 2006 / 2012 / 2020 vintages give the same picture on every loan: 10.8 %, 1.34 % and 0.90 % after
 60 months; 14.2 % of all 1.19 M loans originated in 2006 eventually defaulted (`results/eda_full/`,
-`docs/figures/vintage_curves_slide.png`).
+`results/slide_figures/vintage_curves_slide.png`).
 
 **Loan-level logistic regression** (default within 24 months, `results/models_sample/`). Trained on vintages
 1999-2014 (800,000 loans), tested on vintages 2015-2025 (481,880 loans, default rate 0.92 %): test AUC 0.790,
@@ -121,7 +121,7 @@ results/full_stats.csv                          per-quarter sizes of the full vi
                            loan-age groups, event), written by 05_baseline_models.py and used as input
                            for the M1 run and Stress Test 1; not committed because it is built from the
                            licensed Freddie Mac data (rerun 05_baseline_models.py to rebuild it)
-docs/                      slide figures
+results/slide_figures/     figures for the presentation
 ```
 
 Notes on `results/models_sample/`
