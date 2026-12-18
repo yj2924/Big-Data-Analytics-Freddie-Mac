@@ -108,5 +108,5 @@ results/           EDA, model, data-profile and FRED outputs (small files only)
 6893_M1_and_stress_test_results/
     M1_results/            M0 vs M1 run (Member B)
     stress_test_results/   Stress Test 1 outputs (Member B)
-docs/              slides 2-3 content and figures
+docs/              slide figures
 ```
